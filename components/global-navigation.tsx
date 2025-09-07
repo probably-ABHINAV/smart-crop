@@ -165,8 +165,9 @@ export function GlobalNavigation() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden hover:bg-muted/50 transition-colors"
+              className="lg:hidden hover:bg-muted/50 transition-colors relative z-50"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle mobile menu"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </Button>
@@ -175,8 +176,8 @@ export function GlobalNavigation() {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur">
-            <nav className="flex flex-col py-4 space-y-1 max-h-[70vh] overflow-y-auto">
+          <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur absolute left-0 right-0 top-full z-50 shadow-lg">
+            <nav className="flex flex-col py-4 space-y-1 max-h-[70vh] overflow-y-auto px-4">
               {navigationItems.map((item) => {
                 const Icon = item.icon
                 const isActive = isActiveRoute(item.href)
