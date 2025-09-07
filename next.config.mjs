@@ -11,7 +11,6 @@ const nextConfig = {
     domains: ['placeholder.com', 'images.unsplash.com'],
   },
   experimental: {
-    optimizeCss: true,
     scrollRestoration: true,
   },
   poweredByHeader: false,

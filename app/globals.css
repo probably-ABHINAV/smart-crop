@@ -2,91 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
 
-:root {
-  /* Updated color palette to match premium green agricultural design brief */
-  --background: #ffffff;
-  --foreground: #374151;
-  --card: #f0fdf4;
-  --card-foreground: #374151;
-  --popover: #ffffff;
-  --popover-foreground: #374151;
-  --primary: #15803d; /* green-700 for call-to-action buttons */
-  --primary-foreground: #ffffff; /* Text on primary buttons */
-  --secondary: #f0fdf4; /* For secondary backgrounds */
-  --secondary-foreground: #374151; /* Text on secondary backgrounds */
-  --muted: #f1f5f9; /* For muted text */
-  --muted-foreground: #6b7280; /* Muted text color */
-  --accent: #84cc16; /* lime-500 for highlights and interactions */
-  --accent-foreground: #ffffff; /* Text on accent elements */
-  --destructive: #e53e3e; /* For error messages */
-  --destructive-foreground: #ffffff; /* Text on destructive elements */
-  --border: #d1d5db; /* For borders */
-  --input: #ffffff; /* Input fields background */
-  --ring: rgba(20, 184, 166, 0.5); /* For focus rings */
-  --chart-1: #059669;
-  --chart-2: #10b981;
-  --chart-3: #84cc16;
-  --chart-4: #f0fdf4;
-  --chart-5: #f1f5f9;
-  --radius: 0.5rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #374151;
-  --sidebar-primary: #15803d;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #84cc16;
-  --sidebar-accent-foreground: #374151;
-  --sidebar-border: #d1d5db;
-  --sidebar-ring: rgba(20, 184, 166, 0.5);
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
 }
-
-.dark {
-  --background: oklch(0.12 0.01 264);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.15 0.01 264);
-  --card-foreground: oklch(0.9 0 0);
-  --popover: oklch(0.12 0.01 264);
-  --popover-foreground: oklch(0.95 0 0);
-  --primary: oklch(0.8 0.01 264);
-  --primary-foreground: oklch(0.05 0 0);
-  --secondary: oklch(0.7 0.22 285);
-  --secondary-foreground: oklch(0.05 0 0);
-  --muted: oklch(0.18 0.01 264);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.7 0.22 285);
-  --accent-foreground: oklch(0.05 0 0);
-  --destructive: oklch(0.55 0.25 25);
-  --destructive-foreground: oklch(0.95 0 0);
-  --border: oklch(0.25 0.01 264);
-  --input: oklch(0.18 0.01 264);
-  --ring: oklch(0.7 0.22 285);
-  --chart-1: oklch(0.6 0.18 264);
-  --chart-2: oklch(0.65 0.18 160);
-  --chart-3: oklch(0.7 0.18 85);
-  --chart-4: oklch(0.6 0.18 25);
-  --chart-5: oklch(0.65 0.18 220);
-  --sidebar: oklch(0.1 0.01 264);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.8 0.01 264);
-  --sidebar-primary-foreground: oklch(0.05 0 0);
-  --sidebar-accent: oklch(0.7 0.22 285);
-  --sidebar-accent-foreground: oklch(0.05 0 0);
-  --sidebar-border: oklch(0.25 0.01 264);
-  --sidebar-ring: oklch(0.7 0.22 285);
-}
-
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
 }
 
-/* Enhanced animations for premium UX */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @keyframes float {
   0%,
   100% {
