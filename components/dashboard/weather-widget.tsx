@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Cloud, Sun, CloudRain, Wind, Droplets, Eye, Gauge, Zap, RefreshCw, AlertTriangle } from "lucide-react"
+import { Cloud, Sun, CloudRain, Wind, Droplets, Eye, Gauge, Zap, RefreshCw, AlertTriangle, Sunrise, Sunset, ArrowUp, ArrowDown } from "lucide-react"
 import { fetchWeatherData, type WeatherData } from "@/lib/weather-service"
 
 export function WeatherWidget() {
@@ -126,77 +126,83 @@ export function WeatherWidget() {
           </Alert>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="space-y-6">
           {/* Current Weather */}
-          <div className="space-y-4">
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-2">
-                <WeatherIcon className="w-12 h-12 text-primary" />
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 rounded-xl p-6">
+            <div className="text-center mb-4">
+              <div className="flex items-center justify-center mb-3">
+                <WeatherIcon className="w-16 h-16 text-blue-600 drop-shadow-sm" />
               </div>
-              <div className="text-4xl font-bold text-primary mb-1">{weatherData.current.temperature}°C</div>
-              <div className="text-muted-foreground">{weatherData.current.condition}</div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div className="text-center p-3 bg-muted/30 rounded-lg">
-                <Droplets className="w-4 h-4 mx-auto mb-1 text-blue-500" />
-                <div className="font-medium">{weatherData.current.humidity}%</div>
-                <div className="text-muted-foreground">Humidity</div>
-              </div>
-              <div className="text-center p-3 bg-muted/30 rounded-lg">
-                <Wind className="w-4 h-4 mx-auto mb-1 text-gray-500" />
-                <div className="font-medium">{weatherData.current.windSpeed} km/h</div>
-                <div className="text-muted-foreground">Wind</div>
-              </div>
-              <div className="text-center p-3 bg-muted/30 rounded-lg">
-                <CloudRain className="w-4 h-4 mx-auto mb-1 text-blue-600" />
-                <div className="font-medium">{weatherData.current.precipitation}%</div>
-                <div className="text-muted-foreground">Rain</div>
-              </div>
-              <div className="text-center p-3 bg-muted/30 rounded-lg">
-                <Gauge className="w-4 h-4 mx-auto mb-1 text-green-600" />
-                <div className="font-medium">{weatherData.current.pressure} hPa</div>
-                <div className="text-muted-foreground">Pressure</div>
+              <div className="text-5xl font-bold text-blue-900 dark:text-blue-100 mb-2">{weatherData.current.temperature}°C</div>
+              <div className="text-lg text-blue-700 dark:text-blue-200 font-medium">{weatherData.current.condition}</div>
+              <div className="flex items-center justify-center space-x-4 mt-3 text-sm text-blue-600 dark:text-blue-300">
+                <div className="flex items-center space-x-1">
+                  <ArrowUp className="w-4 h-4" />
+                  <span>{weatherData.current.temperature + 3}°</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <ArrowDown className="w-4 h-4" />
+                  <span>{weatherData.current.temperature - 5}°</span>
+                </div>
               </div>
             </div>
 
-            {/* Additional metrics */}
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div className="text-center p-2 bg-muted/20 rounded">
-                <Zap className="w-4 h-4 mx-auto mb-1 text-yellow-500" />
-                <div className="font-medium">UV {weatherData.current.uvIndex}</div>
-                <div className="text-muted-foreground">UV Index</div>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="text-center p-3 bg-white/60 dark:bg-blue-800/30 rounded-lg backdrop-blur-sm">
+                <Droplets className="w-5 h-5 mx-auto mb-2 text-blue-600" />
+                <div className="font-bold text-lg text-blue-900 dark:text-blue-100">{weatherData.current.humidity}%</div>
+                <div className="text-blue-700 dark:text-blue-300">Humidity</div>
               </div>
-              <div className="text-center p-2 bg-muted/20 rounded">
-                <Eye className="w-4 h-4 mx-auto mb-1 text-gray-500" />
-                <div className="font-medium">{weatherData.current.visibility} km</div>
-                <div className="text-muted-foreground">Visibility</div>
+              <div className="text-center p-3 bg-white/60 dark:bg-blue-800/30 rounded-lg backdrop-blur-sm">
+                <Wind className="w-5 h-5 mx-auto mb-2 text-gray-600" />
+                <div className="font-bold text-lg text-blue-900 dark:text-blue-100">{weatherData.current.windSpeed}</div>
+                <div className="text-blue-700 dark:text-blue-300">km/h Wind</div>
+              </div>
+              <div className="text-center p-3 bg-white/60 dark:bg-blue-800/30 rounded-lg backdrop-blur-sm">
+                <CloudRain className="w-5 h-5 mx-auto mb-2 text-blue-600" />
+                <div className="font-bold text-lg text-blue-900 dark:text-blue-100">{weatherData.current.precipitation}%</div>
+                <div className="text-blue-700 dark:text-blue-300">Rain</div>
+              </div>
+              <div className="text-center p-3 bg-white/60 dark:bg-blue-800/30 rounded-lg backdrop-blur-sm">
+                <Zap className="w-5 h-5 mx-auto mb-2 text-yellow-600" />
+                <div className="font-bold text-lg text-blue-900 dark:text-blue-100">UV {weatherData.current.uvIndex}</div>
+                <div className="text-blue-700 dark:text-blue-300">Index</div>
               </div>
             </div>
           </div>
 
           {/* 7-Day Forecast */}
           <div className="space-y-3">
-            <h4 className="font-medium text-sm text-muted-foreground">7-Day Forecast</h4>
-            <div className="space-y-2 max-h-64 overflow-y-auto">
+            <h4 className="font-semibold text-foreground flex items-center space-x-2">
+              <Cloud className="w-4 h-4 text-primary" />
+              <span>7-Day Forecast</span>
+            </h4>
+            <div className="grid gap-2">
               {weatherData.forecast.map((day, index) => {
                 const DayIcon = getWeatherIcon(day.condition)
+                const isToday = index === 0
                 return (
                   <div
                     key={index}
-                    className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-muted/30 transition-colors"
+                    className={`flex items-center justify-between py-3 px-4 rounded-xl transition-all hover:shadow-md ${
+                      isToday 
+                        ? "bg-primary/10 border-2 border-primary/20 shadow-sm" 
+                        : "bg-muted/30 hover:bg-muted/50"
+                    }`}
                   >
                     <div className="flex items-center space-x-3">
-                      <DayIcon className="w-4 h-4 text-muted-foreground" />
-                      <span className="text-sm font-medium w-20">{day.day}</span>
+                      <DayIcon className={`w-5 h-5 ${isToday ? 'text-primary' : 'text-muted-foreground'}`} />
+                      <span className={`font-medium w-16 ${isToday ? 'text-primary' : 'text-foreground'}`}>
+                        {isToday ? 'Today' : day.day}
+                      </span>
                     </div>
                     <div className="flex items-center space-x-4 text-sm">
                       <div className="flex items-center space-x-1">
                         <Droplets className="w-3 h-3 text-blue-500" />
-                        <span className="text-muted-foreground">{day.precipitation}%</span>
+                        <span className="text-muted-foreground font-medium">{day.precipitation}%</span>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="font-medium">{day.high}°</span>
+                        <span className="font-bold text-foreground">{day.high}°</span>
                         <span className="text-muted-foreground">{day.low}°</span>
                       </div>
                     </div>

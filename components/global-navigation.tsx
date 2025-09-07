@@ -84,13 +84,15 @@ export function GlobalNavigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo and Navigation */}
           <div className="flex items-center space-x-8">
-            <Link href="/dashboard" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center shadow-sm">
-                <span className="text-primary-foreground font-bold text-sm">SC</span>
+            <Link href="/dashboard" className="flex items-center space-x-2 hover:opacity-80 transition-all duration-300 hover:scale-105 group">
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary/10 rounded-lg blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+                <img 
+                  src="/smart-crop-logo.svg" 
+                  alt="Smart-Crop Logo" 
+                  className="relative h-12 w-24 sm:h-14 sm:w-28 transition-transform duration-300 group-hover:rotate-2"
+                />
               </div>
-              <span className="font-bold text-lg bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-                Smart Crop
-              </span>
             </Link>
 
             {/* Desktop Navigation */}

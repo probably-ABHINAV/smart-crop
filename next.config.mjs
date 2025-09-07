@@ -8,6 +8,17 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+    domains: ['placeholder.com', 'images.unsplash.com'],
+  },
+  experimental: {
+    optimizeCss: true,
+    scrollRestoration: true,
+  },
+  poweredByHeader: false,
+  compress: true,
+  generateEtags: false,
+  httpAgentOptions: {
+    keepAlive: true,
   },
 }
 

@@ -35,21 +35,16 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2 sm:space-x-3">
+            <Link href="/dashboard" className="flex items-center space-x-3 sm:space-x-4 group transition-all duration-300 hover:scale-105">
               <div className="relative">
-                <div className="absolute inset-0 bg-primary/20 rounded-full blur-md animate-pulse"></div>
-                <Sprout className="relative h-8 w-8 sm:h-9 sm:w-9 text-primary animate-float" />
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-md animate-pulse group-hover:bg-primary/30 transition-all duration-300"></div>
+                <img 
+                  src="/smart-crop-logo.svg" 
+                  alt="Smart-Crop Logo" 
+                  className="relative h-16 w-32 sm:h-20 sm:w-40 md:h-24 md:w-48 transition-transform duration-300 group-hover:rotate-3"
+                />
               </div>
-              <div>
-                <span className="text-xl sm:text-2xl font-bold text-gradient">CropAdvisor</span>
-                <Badge
-                  variant="secondary"
-                  className="ml-1 sm:ml-2 text-xs hidden sm:inline-flex bg-primary text-primary-foreground border-primary/20"
-                >
-                  AI-Powered
-                </Badge>
-              </div>
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8">
@@ -466,11 +461,11 @@ export default function HomePage() {
           <div className="grid md:grid-cols-4 gap-8 mb-12">
             <div className="md:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-primary/20 rounded-full blur-md"></div>
-                  <Sprout className="relative h-8 w-8 text-primary" />
-                </div>
-                <span className="text-2xl font-bold text-gradient">CropAdvisor</span>
+                <img 
+                  src="/smart-crop-logo.svg" 
+                  alt="Smart-Crop Logo" 
+                  className="h-14 w-28 sm:h-16 sm:w-32"
+                />
               </div>
               <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
                 Empowering farmers worldwide with AI-powered agricultural intelligence for sustainable and profitable
